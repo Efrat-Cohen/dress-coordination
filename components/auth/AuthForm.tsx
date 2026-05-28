@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { useAuth } from "@/components/providers/AuthProvider";
 import {
   loginWithEmail,
   loginWithGoogle,
@@ -17,6 +18,7 @@ interface AuthFormProps {
 
 export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
+  const { firebaseReady } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,7 +37,13 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
       router.push("/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "שגיאה בהתחברות");
+      setError(
+        err instanceof Error
+          ? err.message
+          : mode === "register"
+            ? "שגיאה בהרשמה"
+            : "שגיאה בהתחברות"
+      );
     } finally {
       setLoading(false);
     }
@@ -52,6 +60,19 @@ export function AuthForm({ mode }: AuthFormProps) {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (!firebaseReady) {
+    return (
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-center text-sm text-amber-900">
+        <p className="mb-2 font-semibold">Firebase לא מוגדר</p>
+        <p>
+          העתיקי את <code dir="ltr">.env.local.example</code> ל-<code dir="ltr">.env.local</code>,
+          מלאי את מפתחות <code dir="ltr">NEXT_PUBLIC_FIREBASE_*</code>, והפעילי מחדש את שרת
+          הפיתוח.
+        </p>
+      </div>
+    );
   }
 
   return (

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { appPath } from "@/lib/app-config";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { parseEmailList } from "@/lib/utils";
 import { Timestamp } from "firebase-admin/firestore";
@@ -98,7 +99,7 @@ export async function POST(req: NextRequest) {
         createdAt: Timestamp.now(),
       });
 
-      const inviteUrl = `${appUrl}/invite/${token}`;
+      const inviteUrl = `${appUrl}${appPath(`/invite/${token}`)}`;
       links.push(`${email}: ${inviteUrl}`);
 
       const emailed = await sendEmail(email, inviteUrl, groupName);

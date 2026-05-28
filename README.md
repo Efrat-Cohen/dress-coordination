@@ -43,11 +43,11 @@ firebase deploy --only firestore:rules,storage
 npm run dev
 ```
 
-פתחי [http://localhost:3000](http://localhost:3000)
+פתחי [http://localhost:3000/dress-coordination](http://localhost:3000/dress-coordination) (הנתיב `/` מפנה אוטומטית)
 
 ## זרימת בדיקה (Smoke Test)
 
-1. **הרשמה** ב-`/register` → התחברות אוטומטית
+1. **הרשמה** ב-`/dress-coordination/register` → התחברות אוטומטית
 2. **יצירת קבוצה** מהסיידבר
 3. **הזמנה** — "הזמן חברים" → הדבקת אימייל → קישור נוצר
 4. **העלאה** — גרירת 3 תמונות לאזור ההעלאה
