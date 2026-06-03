@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בחירת שמלה — עיצובים מלאים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --rose-50:#fff1f2; --rose-100:#ffe4e6; --rose-200:#fecdd3; --rose-300:#fda4af;
+      --rose-400:#fb7185; --rose-500:#f43f5e; --rose-600:#e11d48; --rose-700:#be123c;
+      --ink:#1b1020; --muted:#6b5563; --line:rgba(255,255,255,.55);
+      --glass:rgba(255,255,255,.65);
+      --shadow:0 24px 60px -18px rgba(190,18,60,.45);
+      --shadow-soft:0 16px 40px -20px rgba(27,16,32,.35);
+      --radius:26px;
+    }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; font-family:"Heebo",system-ui,Arial,sans-serif; color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 12% -8%, #ffe1ea 0%, transparent 55%),
+        radial-gradient(1000px 600px at 102% 6%, #ffe9d6 0%, transparent 50%),
+        radial-gradient(900px 700px at 50% 120%, #f4e1ff 0%, transparent 55%),
+        linear-gradient(160deg,#fff7f9,#fff1f5 40%,#fef6ff);
+      min-height:100vh;
+    }
+    /* floating decorative blobs */
+    .bg-orbs { position:fixed; inset:0; overflow:hidden; z-index:0; pointer-events:none; }
+    .orb { position:absolute; border-radius:50%; filter:blur(40px); opacity:.5; animation:float 14s ease-in-out infinite; }
+    .orb.a { width:340px;height:340px; background:radial-gradient(circle at 30% 30%,#fb7185,#e11d48); top:-80px; right:-60px; }
+    .orb.b { width:300px;height:300px; background:radial-gradient(circle at 30% 30%,#c084fc,#7c3aed); bottom:-90px; left:-50px; animation-delay:-4s; }
+    .orb.c { width:220px;height:220px; background:radial-gradient(circle at 30% 30%,#fdba74,#f97316); top:40%; left:8%; animation-delay:-8s; opacity:.35;}
+    @keyframes float { 0%,100%{ transform:translateY(0) translateX(0);} 50%{ transform:translateY(-26px) translateX(14px);} }
+
+    .wrap { position:relative; z-index:1; width:min(1240px,94vw); margin:0 auto; padding:40px 0 90px; }
+    .topline { display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom:10px; }
+    .topdot { width:10px;height:10px;border-radius:50%; background:var(--rose-500); box-shadow:0 0 0 6px var(--rose-100); }
+    .kicker { letter-spacing:.32em; font-size:.72rem; font-weight:700; color:var(--rose-600); text-transform:uppercase; }
+    .page-title { text-align:center; font-size:clamp(2rem,4.4vw,3.1rem); font-weight:900; margin:.2em 0 .15em; line-height:1.05;
+      background:linear-gradient(120deg,#be123c,#e11d48 40%,#9333ea); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .page-sub { text-align:center; color:var(--muted); max-width:640px; margin:0 auto 40px; font-size:1.02rem; }
+
+    .frame {
+      background:var(--glass); backdrop-filter:blur(18px) saturate(140%);
+      border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-soft);
+      overflow:hidden; margin-bottom:34px;
+    }
+    .frame-bar { display:flex; align-items:center; gap:8px; padding:14px 18px; border-bottom:1px solid rgba(190,18,60,.10);
+      background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.35)); }
+    .dots { display:flex; gap:6px; }
+    .dots i { width:11px;height:11px;border-radius:50%; display:block; }
+    .dots i:nth-child(1){background:#ff6b6b;} .dots i:nth-child(2){background:#ffd166;} .dots i:nth-child(3){background:#06d6a0;}
+    .frame-label { font-size:.82rem; font-weight:700; color:var(--muted); margin-inline-start:8px; }
+    .frame-url { margin-inline-start:auto; font-size:.74rem; color:#9b8791; background:#fff; border:1px solid var(--rose-100);
+      padding:4px 12px; border-radius:999px; direction:ltr; }
+    .frame-body { padding:0; }
+
+    /* ============ HOME / HERO ============ */
+    .hero { position:relative; min-height:520px; display:grid; grid-template-columns:1.1fr .9fr; gap:0; }
+    .hero-left { padding:54px 46px; display:flex; flex-direction:column; justify-content:center; }
+    .badge { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; background:#fff;
+      border:1px solid var(--rose-200); color:var(--rose-700); padding:7px 14px; border-radius:999px; font-size:.78rem; font-weight:700; box-shadow:var(--shadow-soft); }
+    .badge .pulse { width:8px;height:8px;border-radius:50%; background:var(--rose-500); animation:pulse 1.6s infinite; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(244,63,94,.6);} 100%{box-shadow:0 0 0 9px rgba(244,63,94,0);} }
+    .hero h1 { font-size:clamp(2.1rem,3.6vw,3.2rem); line-height:1.08; margin:18px 0 8px; font-weight:900; }
+    .hero h1 .accent { background:linear-gradient(120deg,#e11d48,#9333ea); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero h1 .script { font-family:"Playfair Display",serif; font-style:italic; font-weight:600; color:var(--rose-600); }
+    .hero p.tag { font-size:1.12rem; color:var(--muted); margin:6px 0 26px; max-width:460px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { border:0; cursor:pointer; border-radius:16px; min-height:52px; padding:0 26px; font-size:1rem; font-weight:800;
+      display:inline-flex; align-items:center; gap:10px; transition:transform .18s ease, box-shadow .18s ease; font-family:inherit; }
+    .btn-primary { background:linear-gradient(120deg,#f43f5e,#e11d48 60%,#be123c); color:#fff; box-shadow:var(--shadow); }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 28px 60px -16px rgba(190,18,60,.6); }
+    .btn-ghost { background:#fff; color:var(--rose-700); border:1px solid var(--rose-200); }
+    .btn-ghost:hover { transform:translateY(-3px); }
+    .trust { display:flex; align-items:center; gap:14px; margin-top:30px; color:var(--muted); font-size:.85rem; }
+    .avatars { display:flex; }
+    .avatars span { width:34px;height:34px;border-radius:50%; border:2px solid #fff; margin-inline-start:-10px;
+      background:linear-gradient(135deg,#fda4af,#c084fc); box-shadow:var(--shadow-soft); }
+    .hero-right { position:relative; background:
+        radial-gradient(420px 420px at 70% 20%, rgba(192,132,252,.5), transparent 60%),
+        linear-gradient(150deg,#e11d48,#9333ea); overflow:hidden; }
+    .hero-card { position:absolute; background:rgba(255,255,255,.92); border-radius:20px; box-shadow:0 24px 50px -18px rgba(0,0,0,.4);
+      padding:14px; width:200px; backdrop-filter:blur(8px); }
+    .hero-card .ph { height:120px; border-radius:12px; background:linear-gradient(135deg,#ffe4e6,#fbcfe8); margin-bottom:10px;
+      display:flex; align-items:center; justify-content:center; font-size:2.4rem; }
+    .hero-card .row { display:flex; align-items:center; justify-content:space-between; }
+    .hero-card .name { font-weight:800; font-size:.92rem; }
+    .stars { color:#f59e0b; font-size:.9rem; letter-spacing:1px; }
+    .hero-card.one { top:48px; right:54px; transform:rotate(-5deg); }
+    .hero-card.two { bottom:60px; left:46px; transform:rotate(6deg); width:184px; }
+    .vote-bubble { position:absolute; bottom:30px; right:40px; background:#fff; border-radius:16px; padding:10px 16px;
+      box-shadow:var(--shadow-soft); font-weight:800; font-size:.85rem; color:var(--rose-700); }
+
+    /* ============ AUTH ============ */
+    .auth { display:grid; grid-template-columns:1fr 1fr; min-height:460px; }
+    .auth-aside { position:relative; padding:46px; color:#fff; display:flex; flex-direction:column; justify-content:center;
+      background:radial-gradient(380px 300px at 20% 10%, rgba(255,255,255,.25), transparent 60%), linear-gradient(155deg,#9333ea,#e11d48); }
+    .auth-aside h3 { font-size:1.9rem; margin:0 0 10px; font-weight:900; line-height:1.15; }
+    .auth-aside p { opacity:.92; margin:0 0 26px; }
+    .feat { display:flex; align-items:center; gap:12px; margin-bottom:14px; font-weight:600; }
+    .feat .ic { width:40px;height:40px;border-radius:12px; background:rgba(255,255,255,.2); display:grid; place-items:center; }
+    .feat .ic svg { width:22px; height:22px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:.95; }
+    .auth-form { padding:46px; display:flex; flex-direction:column; justify-content:center; }
+    .auth-form h3 { margin:0 0 4px; font-size:1.7rem; font-weight:900; }
+    .auth-form .small { color:var(--muted); margin:0 0 24px; font-size:.92rem; }
+    .field { margin-bottom:16px; }
+    .field label { display:block; font-size:.82rem; font-weight:700; margin-bottom:7px; color:#4b3a44; }
+    .field input { width:100%; min-height:50px; border:1.5px solid var(--rose-100); border-radius:14px; padding:0 16px;
+      font-family:inherit; font-size:.98rem; background:#fff; transition:border-color .15s, box-shadow .15s; }
+    .field input:focus { outline:0; border-color:var(--rose-400); box-shadow:0 0 0 4px rgba(244,63,94,.15); }
+    .auth-form .btn-primary { width:100%; justify-content:center; margin-top:6px; }
+    .auth-foot { text-align:center; margin-top:18px; font-size:.88rem; color:var(--muted); }
+    .auth-foot a { color:var(--rose-600); font-weight:700; text-decoration:none; }
+
+    /* ============ DASHBOARD ============ */
+    .dash { display:grid; grid-template-columns:260px 1fr; min-height:560px; background:#fff; }
+    .side { padding:24px 18px; border-inline-start:1px solid rgba(190,18,60,.08);
+      background:linear-gradient(180deg,#fff5f7,#fff);  order:2; }
+    .brand { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+    .brand .logo { width:42px;height:42px;border-radius:13px; background:linear-gradient(135deg,#f43f5e,#9333ea); display:grid; place-items:center; color:#fff; font-weight:900; box-shadow:var(--shadow-soft); }
+    .brand b { font-size:1.05rem; }
+    .brand small { display:block; color:var(--muted); font-size:.74rem; font-weight:500; }
+    .side-h { font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:#a78a93; font-weight:800; margin:18px 6px 10px; display:flex; justify-content:space-between; }
+    .side-h a { color:var(--rose-600); text-decoration:none; }
+    .gitem { display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:14px; margin-bottom:6px; cursor:pointer; transition:.15s; }
+    .gitem .gi { width:34px;height:34px;border-radius:10px; display:grid; place-items:center; font-size:1rem; background:var(--rose-100); }
+    .gitem.active { background:linear-gradient(120deg,#e11d48,#be123c); color:#fff; box-shadow:var(--shadow-soft); }
+    .gitem.active .gi { background:rgba(255,255,255,.22); }
+    .gitem b { font-size:.92rem; } .gitem small { display:block; font-size:.72rem; opacity:.75; }
+    .side-foot { margin-top:auto; padding-top:18px; }
+
+    .main { padding:28px 30px; order:1; }
+    .main-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
+    .main-top h2 { margin:0; font-size:1.55rem; font-weight:900; }
+    .main-top p { margin:4px 0 0; color:var(--muted); font-size:.92rem; }
+    .seg { display:flex; gap:6px; background:#fff; border:1px solid var(--rose-100); padding:5px; border-radius:14px; }
+    .seg button { border:0; background:transparent; font-family:inherit; font-weight:700; font-size:.82rem; padding:8px 14px; border-radius:10px; cursor:pointer; color:var(--muted); }
+    .seg button.on { background:linear-gradient(120deg,#f43f5e,#e11d48); color:#fff; }
+    .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 24px; }
+    .stat { background:linear-gradient(160deg,#fff,#fff5f7); border:1px solid var(--rose-100); border-radius:18px; padding:16px 18px; }
+    .stat .n { font-size:1.8rem; font-weight:900; background:linear-gradient(120deg,#e11d48,#9333ea); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .stat .l { color:var(--muted); font-size:.82rem; font-weight:600; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .dress { border-radius:20px; overflow:hidden; background:#fff; border:1px solid var(--rose-100); box-shadow:var(--shadow-soft); transition:transform .18s; }
+    .dress:hover { transform:translateY(-5px); }
+    .dress .img { height:170px; position:relative; display:flex; align-items:center; justify-content:center; font-size:3rem;
+      background:linear-gradient(135deg,#ffe4e6,#fbcfe8); }
+    .dress .img.alt { background:linear-gradient(135deg,#ede9fe,#fbcfe8); }
+    .dress .img.alt2 { background:linear-gradient(135deg,#ffedd5,#ffe4e6); }
+    .rank { position:absolute; top:10px; right:10px; background:#fff; color:var(--rose-700); font-weight:800; font-size:.72rem;
+      padding:4px 10px; border-radius:999px; box-shadow:var(--shadow-soft); }
+    .heart { position:absolute; top:10px; left:10px; width:34px;height:34px;border-radius:50%; background:rgba(255,255,255,.9); display:grid; place-items:center; color:var(--rose-500); }
+    .dress .meta { padding:13px 15px; }
+    .dress .meta b { font-size:.96rem; }
+    .dress .meta .sub { color:var(--muted); font-size:.78rem; margin:2px 0 9px; }
+    .dress .meta .bar { display:flex; align-items:center; justify-content:space-between; }
+    .votes { display:flex; align-items:center; gap:6px; font-size:.8rem; color:var(--muted); font-weight:600; }
+    .mini-btn { border:0; background:linear-gradient(120deg,#f43f5e,#e11d48); color:#fff; font-family:inherit; font-weight:800;
+      font-size:.78rem; padding:8px 14px; border-radius:11px; cursor:pointer; }
+
+    .note { text-align:center; color:var(--muted); font-size:.92rem; margin:8px auto 0; max-width:680px; }
+    .section-tag { display:flex; align-items:center; gap:10px; margin:6px 4px 14px; }
+    .section-tag span { font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; font-weight:800; color:var(--rose-600); }
+    .section-tag .ln { flex:1; height:1px; background:linear-gradient(90deg,var(--rose-200),transparent); }
+
+    @media (max-width:900px) {
+      .hero,.auth,.dash { grid-template-columns:1fr; }
+      .hero-right { min-height:300px; }
+      .stat-row,.grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:560px) { .stat-row,.grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+
+  <main class="wrap">
+    <div class="topline"><span class="topdot"></span><span class="kicker">Dress Coordination · 2026</span></div>
+    <h1 class="page-title">עיצוב מלא לכל המסכים</h1>
+    <p class="page-sub">כיוון ויזואלי עדכני עם רקעים חיים, גלסמורפיזם, גרדיאנטים וטקסטים שמדברים אל המשתמשות. כל מסך מוצג בגרסה מלאה ומוכנה ליישום.</p>
+
+    <!-- HOME -->
+    <div class="section-tag"><span>מסך הבית</span><div class="ln"></div></div>
+    <section class="frame">
+      <div class="frame-bar"><div class="dots"><i></i><i></i><i></i></div><span class="frame-label">דף נחיתה</span><span class="frame-url">dress.app / home</span></div>
+      <div class="frame-body">
+        <div class="hero">
+          <div class="hero-left">
+            <span class="badge"><span class="pulse"></span> כל המשפחה במקום אחד — בלי בלגן בוואטסאפ</span>
+            <h1>התחילו לחפש את <span class="script">שמלת החלומות</span><br>ותנו ל<span class="accent">נבחרת</span> להחליט</h1>
+            <p class="tag">מעלים הצעות, אוספים דירוגים וקוראים להצבעה המונית — עד שמוצאים את השמלה שכולן מסכימות עליה.</p>
+            <div class="cta-row">
+              <button class="btn btn-primary">יוצאות לדרך ✨</button>
+              <button class="btn btn-ghost">כבר יש לי חשבון</button>
+            </div>
+            <div class="trust">
+              <div class="avatars"><span></span><span></span><span></span><span></span></div>
+              <span>מאות משפחות כבר בחרו שמלה ביחד · דירוג ממוצע 4.9</span>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-card one"><div class="ph">👗</div><div class="row"><span class="name">קלאסית רומנטית</span><span class="stars">★★★★★</span></div></div>
+            <div class="hero-card two"><div class="ph">💃</div><div class="row"><span class="name">נצנצים לערב</span><span class="stars">★★★★☆</span></div></div>
+            <div class="vote-bubble">🗳️ 24 הצביעו היום</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <div class="section-tag"><span>התחברות והרשמה</span><div class="ln"></div></div>
+    <section class="frame">
+      <div class="frame-bar"><div class="dots"><i></i><i></i><i></i></div><span class="frame-label">כניסה לחשבון</span><span class="frame-url">dress.app / login</span></div>
+      <div class="frame-body">
+        <div class="auth">
+          <div class="auth-form">
+            <h3>ברוכה השבה 💖</h3>
+            <p class="small">התחברי כדי לראות מה חדש בקבוצות שלך ולמי הצבעת אתמול.</p>
+            <div class="field"><label>אימייל</label><input type="email" placeholder="you@example.com" dir="ltr" /></div>
+            <div class="field"><label>סיסמה</label><input type="password" placeholder="••••••••" dir="ltr" /></div>
+            <button class="btn btn-primary">כניסה לקלפי 🗳️</button>
+            <p class="auth-foot">אין לך עדיין חשבון? <a href="#">פתחי אחד ב-30 שניות</a></p>
+          </div>
+          <div class="auth-aside">
+            <h3>הצטרפי לנבחרת<br>שבוחרת ביחד</h3>
+            <p>הכל מסודר, מתוארך ומדורג — סוף סוף החלטה אחת ברורה.</p>
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"></rect><path d="M8 6.5l1.3-2h5.4L16 6.5"></path><circle cx="12" cy="13" r="3.2"></circle></svg></span> העלאת הצעות בכמה קליקים</div>
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.2 4.5 5 .7-3.6 3.5.8 4.9-4.4-2.3-4.4 2.3.8-4.9L4.8 9l5-.7z"></path></svg></span> דירוג בכוכבים וביקורות</div>
+            <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><path d="M8 4.5v15"></path><path d="M11 10l6-3v10l-6-3z"></path></svg></span> הצבעה המונית עד הכרעה</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div class="section-tag"><span>הדשבורד</span><div class="ln"></div></div>
+    <section class="frame">
+      <div class="frame-bar"><div class="dots"><i></i><i></i><i></i></div><span class="frame-label">לוח השמלות</span><span class="frame-url">dress.app / dashboard</span></div>
+      <div class="frame-body">
+        <div class="dash">
+          <div class="main">
+            <div class="main-top">
+              <div>
+                <h2>חתונה של נועה 🤍</h2>
+                <p>14 הצעות על השולחן · ההצבעה נסגרת בעוד 3 ימים</p>
+              </div>
+              <div class="seg"><button class="on">הנבחרת</button><button>הכי מדורגות</button><button>חדשות</button></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><div class="n">14</div><div class="l">שמלות בהצבעה</div></div>
+              <div class="stat"><div class="n">87</div><div class="l">קולות שנאספו</div></div>
+              <div class="stat"><div class="n">4.9</div><div class="l">דירוג המובילה</div></div>
+            </div>
+            <div class="grid">
+              <div class="dress"><div class="img">👗<span class="rank">#1 מובילה</span><span class="heart">♥</span></div>
+                <div class="meta"><b>תחרה קלאסית</b><div class="sub">הועלה ע״י אמא · אתמול</div>
+                  <div class="bar"><span class="votes">🗳️ 32 קולות</span><button class="mini-btn">הצביעי</button></div></div></div>
+              <div class="dress"><div class="img alt">💃<span class="rank">#2</span><span class="heart">♥</span></div>
+                <div class="meta"><b>נצנצים לערב</b><div class="sub">הועלה ע״י דנה · לפני יומיים</div>
+                  <div class="bar"><span class="votes">🗳️ 21 קולות</span><button class="mini-btn">הצביעי</button></div></div></div>
+              <div class="dress"><div class="img alt2">🌸<span class="rank">#3</span><span class="heart">♥</span></div>
+                <div class="meta"><b>פרחונית עדינה</b><div class="sub">הועלה ע״י נועה · היום</div>
+                  <div class="bar"><span class="votes">🗳️ 18 קולות</span><button class="mini-btn">הצביעי</button></div></div></div>
+            </div>
+          </div>
+          <aside class="side" style="display:flex; flex-direction:column;">
+            <div class="brand"><div class="logo">ש</div><div><b>בחירת שמלה</b><small>נועה · מנהלת</small></div></div>
+            <div class="side-h"><span>הקבוצות שלי</span><a href="#">+ חדש</a></div>
+            <div class="gitem active"><span class="gi">💍</span><div><b>חתונה של נועה</b><small>14 הצעות</small></div></div>
+            <div class="gitem"><span class="gi">🥂</span><div><b>שבע ברכות</b><small>6 הצעות</small></div></div>
+            <div class="gitem"><span class="gi">📷</span><div><b>יום צילומים</b><small>9 הצעות</small></div></div>
+            <div class="side-foot">
+              <button class="btn btn-ghost" style="width:100%; justify-content:center; min-height:46px;">הזמיני את הנבחרת 💌</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">אהבת את הכיוון? אגיד מילה — ואחיל בדיוק את הסטייל הזה (צבעים, רקעים, גרדיאנטים, רכיבים וטקסטים) על כל מסכי האפליקציה האמיתיים בקוד.</p>
+  </main>
+</body>
+</html>

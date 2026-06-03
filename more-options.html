@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בחירת שמלה — 3 אופציות נוספות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; font-family:"Heebo",system-ui,Arial,sans-serif; color:#1b1020; background:#0e0a14; }
+    .wrap { width:min(1240px,94vw); margin:0 auto; padding:40px 0 90px; }
+    .page-title { text-align:center; font-size:clamp(2rem,4vw,2.9rem); font-weight:900; margin:0 0 6px; color:#fff; }
+    .page-sub { text-align:center; color:#b6a9c4; max-width:640px; margin:0 auto 36px; }
+
+    .opt { border-radius:28px; overflow:hidden; margin-bottom:40px; box-shadow:0 30px 70px -25px rgba(0,0,0,.7); }
+    .opt-bar { display:flex; align-items:center; gap:12px; padding:16px 22px; }
+    .opt-bar h2 { margin:0; font-size:1.15rem; font-weight:900; }
+    .tag { margin-inline-start:auto; font-size:.74rem; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:.08em; }
+    .pals { display:flex; gap:6px; }
+    .pals i { width:22px;height:22px;border-radius:6px; display:block; border:1px solid rgba(0,0,0,.1); }
+
+    .screens { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:22px; }
+    .scr { border-radius:20px; overflow:hidden; min-height:430px; display:flex; flex-direction:column; }
+    .scr-h { padding:11px 16px; font-size:.78rem; font-weight:800; letter-spacing:.04em; display:flex; align-items:center; gap:8px; }
+    .scr-h .d { display:flex; gap:5px; } .scr-h .d i{ width:9px;height:9px;border-radius:50%; display:block; }
+    .scr-b { flex:1; padding:18px; }
+
+    .btn { border:0; cursor:pointer; font-family:inherit; font-weight:800; border-radius:14px; min-height:46px; padding:0 20px; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .16s; }
+    .btn:hover { transform:translateY(-2px); }
+    .stars { color:#f59e0b; letter-spacing:1px; }
+
+    /* ===================== OPTION A: AURORA GLASS (dark) ===================== */
+    .A { background:linear-gradient(160deg,#1a1030,#2a1145); }
+    .A .opt-bar { background:rgba(255,255,255,.05); color:#fff; }
+    .A .tag { background:linear-gradient(120deg,#a855f7,#ec4899); color:#fff; }
+    .A .scr { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); backdrop-filter:blur(14px); color:#ece7f5; }
+    .A .scr-h { background:rgba(255,255,255,.05); color:#cbb8e6; }
+    .A .scr-h .d i:nth-child(1){background:#ff6b6b;} .A .scr-h .d i:nth-child(2){background:#ffd166;} .A .scr-h .d i:nth-child(3){background:#06d6a0;}
+    .A .drop { border:2px dashed rgba(168,85,247,.6); border-radius:18px; padding:30px 16px; text-align:center; background:rgba(168,85,247,.08); }
+    .A .drop .ic { font-size:2.4rem; }
+    .A .drop b { display:block; margin:10px 0 4px; font-size:1.05rem; }
+    .A .drop small { color:#b6a9c4; }
+    .A .btn-main { background:linear-gradient(120deg,#a855f7,#ec4899); color:#fff; margin-top:14px; width:100%; }
+    .A .prev-row { display:flex; gap:10px; margin-top:16px; }
+    .A .prev { width:64px;height:78px; border-radius:12px; background:linear-gradient(135deg,#3b1d5e,#7e2a6b); display:grid; place-items:center; font-size:1.4rem; }
+    .A .field { margin-top:14px; }
+    .A .field input, .A .field textarea { width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:12px; color:#fff; padding:11px 14px; font-family:inherit; }
+    .A .hero-img { height:150px; border-radius:16px; background:linear-gradient(135deg,#7e2a6b,#3b1d5e); display:grid; place-items:center; font-size:3rem; position:relative; }
+    .A .hero-img .badge { position:absolute; top:10px; right:10px; background:#fff; color:#7c2d92; font-weight:800; font-size:.72rem; padding:4px 10px; border-radius:999px; }
+    .A .agg { display:flex; align-items:center; gap:14px; margin:14px 0; }
+    .A .agg .big { font-size:2.4rem; font-weight:900; }
+    .A .review { border-top:1px solid rgba(255,255,255,.08); padding:11px 0; }
+    .A .review .top { display:flex; align-items:center; gap:9px; }
+    .A .review .av { width:30px;height:30px;border-radius:50%; background:linear-gradient(135deg,#a855f7,#ec4899); }
+    .A .review p { margin:6px 0 0; font-size:.86rem; color:#cbbedd; }
+
+    /* ===================== OPTION B: SOFT COUTURE (light, editorial) ===================== */
+    .B { background:linear-gradient(160deg,#fdf3ee,#f7e7df); }
+    .B .opt-bar { background:#fff; color:#3a2a22; }
+    .B .tag { background:#3a2a22; color:#f7e7df; }
+    .B .scr { background:#fffdfb; border:1px solid #ecdccf; color:#3a2a22; }
+    .B .scr-h { background:#faf1ea; color:#8a6f5e; font-family:"Space Grotesk",sans-serif; }
+    .B .scr-h .d i { background:#d8c3b3; }
+    .B h3.ttl { font-family:"Fraunces",serif; font-style:italic; font-size:1.5rem; margin:0 0 4px; }
+    .B .sub { color:#8a6f5e; font-size:.86rem; margin:0 0 14px; }
+    .B .drop { border:1.5px solid #e6cfbe; border-radius:16px; padding:28px 16px; text-align:center; background:linear-gradient(180deg,#fff,#fdf3ee); }
+    .B .drop .ic { width:56px;height:56px;border-radius:50%; background:#f0e0d4; display:grid; place-items:center; margin:0 auto 8px; font-size:1.6rem; }
+    .B .drop b { display:block; font-family:"Fraunces",serif; font-style:italic; }
+    .B .btn-main { background:#b8543f; color:#fff; margin-top:14px; width:100%; }
+    .B .prev-row { display:flex; gap:10px; margin-top:14px; }
+    .B .prev { width:60px;height:74px;border-radius:10px; background:linear-gradient(135deg,#f0d9c8,#e7b9a3); display:grid; place-items:center; }
+    .B .field { margin-top:12px; }
+    .B .field input,.B .field textarea { width:100%; border:1px solid #e6cfbe; border-radius:11px; padding:10px 13px; font-family:inherit; background:#fff; }
+    .B .hero-img { height:150px; border-radius:14px; background:linear-gradient(135deg,#f0d9c8,#e7b9a3); display:grid; place-items:center; font-size:3rem; position:relative; }
+    .B .hero-img .badge { position:absolute; top:10px; right:10px; background:#3a2a22; color:#fff; font-size:.7rem; font-weight:800; padding:4px 9px; border-radius:999px; }
+    .B .agg { display:flex; align-items:center; gap:14px; margin:14px 0; }
+    .B .agg .big { font-size:2.3rem; font-weight:900; font-family:"Fraunces",serif; }
+    .B .review { border-top:1px solid #efe2d8; padding:11px 0; }
+    .B .review .top { display:flex; align-items:center; gap:9px; }
+    .B .review .av { width:30px;height:30px;border-radius:50%; background:linear-gradient(135deg,#e7b9a3,#b8543f); }
+    .B .review .name { font-weight:700; font-size:.86rem; }
+    .B .review p { margin:6px 0 0; font-size:.85rem; color:#7a6253; }
+
+    /* ===================== OPTION C: NEO POP (bold/playful) ===================== */
+    .C { background:#1f1147; }
+    .C .opt-bar { background:#ffe14d; color:#1a1030; }
+    .C .opt-bar h2 { font-family:"Space Grotesk",sans-serif; }
+    .C .tag { background:#1a1030; color:#ffe14d; }
+    .C .scr { background:#fff; border:3px solid #1a1030; box-shadow:6px 6px 0 #1a1030; color:#1a1030; }
+    .C .scr-h { background:#ff5da2; color:#1a1030; border-bottom:3px solid #1a1030; font-family:"Space Grotesk",sans-serif; }
+    .C .scr-h .d i { background:#1a1030; }
+    .C h3.ttl { font-weight:900; font-size:1.4rem; margin:0 0 4px; }
+    .C .sub { color:#6b5b8a; font-size:.86rem; margin:0 0 14px; }
+    .C .drop { border:3px dashed #1a1030; border-radius:14px; padding:26px 16px; text-align:center; background:#fff0f6; }
+    .C .drop .ic { font-size:2.4rem; }
+    .C .drop b { display:block; margin:8px 0 3px; font-weight:900; }
+    .C .btn-main { background:#7c3aed; color:#fff; border:3px solid #1a1030; box-shadow:4px 4px 0 #1a1030; margin-top:14px; width:100%; }
+    .C .btn-main:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #1a1030; }
+    .C .prev-row { display:flex; gap:10px; margin-top:14px; }
+    .C .prev { width:60px;height:74px;border-radius:10px; border:2px solid #1a1030; background:#ffe14d; display:grid; place-items:center; }
+    .C .field { margin-top:12px; }
+    .C .field input,.C .field textarea { width:100%; border:2px solid #1a1030; border-radius:10px; padding:10px 13px; font-family:inherit; }
+    .C .hero-img { height:150px; border-radius:12px; border:3px solid #1a1030; background:linear-gradient(135deg,#ff5da2,#ffe14d); display:grid; place-items:center; font-size:3rem; position:relative; }
+    .C .hero-img .badge { position:absolute; top:10px; right:10px; background:#7c3aed; color:#fff; font-weight:800; font-size:.72rem; padding:4px 10px; border-radius:999px; border:2px solid #1a1030; }
+    .C .agg { display:flex; align-items:center; gap:14px; margin:14px 0; }
+    .C .agg .big { font-size:2.4rem; font-weight:900; }
+    .C .review { border-top:2px dashed #d9cdef; padding:11px 0; }
+    .C .review .top { display:flex; align-items:center; gap:9px; }
+    .C .review .av { width:30px;height:30px;border-radius:9px; border:2px solid #1a1030; background:#ff5da2; }
+    .C .review .name { font-weight:800; font-size:.86rem; }
+    .C .review p { margin:6px 0 0; font-size:.85rem; color:#5a4a78; }
+    .C .pill { display:inline-block; background:#ffe14d; border:2px solid #1a1030; font-weight:800; font-size:.72rem; padding:3px 10px; border-radius:999px; margin:2px 4px 2px 0; }
+
+    @media (max-width:880px){ .screens{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="page-title">3 אופציות נוספות</h1>
+    <p class="page-sub">כל אופציה כוללת מסך העלאת שמלה ומסך תצוגת שמלה עם כל חוות הדעת. בחרי כיוון — ואחיל אותו על כל האפליקציה.</p>
+
+    <!-- OPTION A -->
+    <section class="opt A">
+      <div class="opt-bar">
+        <h2>אופציה 6 · Aurora Glass</h2>
+        <div class="pals"><i style="background:#1a1030"></i><i style="background:#7c3aed"></i><i style="background:#a855f7"></i><i style="background:#ec4899"></i></div>
+        <span class="tag">Dark · Glass</span>
+      </div>
+      <div class="screens">
+        <!-- Upload -->
+        <div class="scr">
+          <div class="scr-h"><span class="d"><i></i><i></i><i></i></span> העלאת שמלה</div>
+          <div class="scr-b">
+            <h3 style="margin:0 0 4px;">הוסיפי מועמדת חדשה ✨</h3>
+            <p style="color:#b6a9c4; font-size:.86rem; margin:0 0 14px;">תמונה אחת שווה אלף הודעות בוואטסאפ</p>
+            <div class="drop"><div class="ic">📸</div><b>גררי לכאן תמונה</b><small>או לחצי לבחירה · עד 10MB</small></div>
+            <div class="prev-row"><div class="prev">👗</div><div class="prev">🧵</div><div class="prev" style="opacity:.4">＋</div></div>
+            <div class="field"><input placeholder="שם השמלה — לדוגמה: תחרה רומנטית" /></div>
+            <div class="field"><textarea rows="2" placeholder="מאיפה? כמה? למה כדאי..."></textarea></div>
+            <button class="btn btn-main">פרסמי להצבעה 🗳️</button>
+          </div>
+        </div>
+        <!-- Detail + reviews -->
+        <div class="scr">
+          <div class="scr-h"><span class="d"><i></i><i></i><i></i></span> תצוגת שמלה · חוות דעת</div>
+          <div class="scr-b">
+            <div class="hero-img">👗<span class="badge">#1 מובילה</span></div>
+            <div class="agg"><div class="big">4.8</div><div><div class="stars">★★★★★</div><small style="color:#b6a9c4;">23 דירוגים · 9 ביקורות</small></div></div>
+            <div class="review"><div class="top"><span class="av"></span><b>אמא</b><span class="stars" style="margin-inline-start:auto;">★★★★★</span></div><p>מהממת! הצבע מתאים בול לאולם. בעד.</p></div>
+            <div class="review"><div class="top"><span class="av"></span><b>דנה</b><span class="stars" style="margin-inline-start:auto;">★★★★☆</span></div><p>יפה מאוד, אולי קצת ארוכה — אפשר לתקן.</p></div>
+            <div class="review"><div class="top"><span class="av"></span><b>שירה</b><span class="stars" style="margin-inline-start:auto;">★★★★★</span></div><p>זאת השמלה. סוגרים עניין 😍</p></div>
+            <button class="btn btn-main">הוסיפי חוות דעת</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION B -->
+    <section class="opt B">
+      <div class="opt-bar">
+        <h2>אופציה 7 · Soft Couture</h2>
+        <div class="pals"><i style="background:#fdf3ee"></i><i style="background:#e7b9a3"></i><i style="background:#b8543f"></i><i style="background:#3a2a22"></i></div>
+        <span class="tag">Editorial · Warm</span>
+      </div>
+      <div class="screens">
+        <!-- Upload -->
+        <div class="scr">
+          <div class="scr-h"><span class="d"><i></i><i></i><i></i></span> העלאת שמלה</div>
+          <div class="scr-b">
+            <h3 class="ttl">שמלה חדשה על המסלול</h3>
+            <p class="sub">העלי תמונה ברורה — וכל הנבחרת תראה אותה ראשונה</p>
+            <div class="drop"><div class="ic">🖼️</div><b>בחרי תמונה</b><small style="color:#8a6f5e;">JPG / PNG · תמונה אחת או כמה</small></div>
+            <div class="prev-row"><div class="prev">👗</div><div class="prev">👜</div><div class="prev" style="opacity:.5">＋</div></div>
+            <div class="field"><input placeholder="כותרת לשמלה" /></div>
+            <div class="field"><textarea rows="2" placeholder="פרטים: מותג, מחיר, מידה..."></textarea></div>
+            <button class="btn btn-main">שלחי להצבעת הנבחרת</button>
+          </div>
+        </div>
+        <!-- Detail + reviews -->
+        <div class="scr">
+          <div class="scr-h"><span class="d"><i></i><i></i><i></i></span> תצוגת שמלה · חוות דעת</div>
+          <div class="scr-b">
+            <div class="hero-img">👗<span class="badge">בחירת העורכת</span></div>
+            <h3 class="ttl" style="margin-top:12px;">תחרה קלאסית</h3>
+            <div class="agg"><div class="big">4.6</div><div><div class="stars">★★★★★</div><small style="color:#8a6f5e;">18 דירוגים · 7 ביקורות</small></div></div>
+            <div class="review"><div class="top"><span class="av"></span><span class="name">נועה</span><span class="stars" style="margin-inline-start:auto;">★★★★★</span></div><p>אלגנטית בדיוק כמו שרציתי. מצביעה בעד.</p></div>
+            <div class="review"><div class="top"><span class="av"></span><span class="name">מאיה</span><span class="stars" style="margin-inline-start:auto;">★★★★☆</span></div><p>נראית יקרה ומכובדת, אוהבת את הגזרה.</p></div>
+            <div class="review"><div class="top"><span class="av"></span><span class="name">תמר</span><span class="stars" style="margin-inline-start:auto;">★★★★★</span></div><p>וואו. זה הזוכה לדעתי.</p></div>
+            <button class="btn btn-main">כתבי חוות דעת</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION C -->
+    <section class="opt C">
+      <div class="opt-bar">
+        <h2>אופציה 8 · Neo Pop</h2>
+        <div class="pals"><i style="background:#ffe14d"></i><i style="background:#ff5da2"></i><i style="background:#7c3aed"></i><i style="background:#1a1030"></i></div>
+        <span class="tag">Bold · Fun</span>
+      </div>
+      <div class="screens">
+        <!-- Upload -->
+        <div class="scr">
+          <div class="scr-h"><span class="d"><i></i><i></i><i></i></span> העלאת שמלה</div>
+          <div class="scr-b">
+            <h3 class="ttl">זרקי שמלה לזירה! 🔥</h3>
+            <p class="sub">מעלות תמונה — ונותנות לקהל להשתולל בהצבעות</p>
+            <div class="drop"><div class="ic">📷</div><b>גררי / לחצי להעלאה</b><small>תמונה חדה = יותר קולות</small></div>
+            <div class="prev-row"><div class="prev">👗</div><div class="prev">✨</div><div class="prev" style="opacity:.5">＋</div></div>
+            <div class="field"><input placeholder="תני שם קליט לשמלה" /></div>
+            <div class="field"><textarea rows="2" placeholder="ספרי לנבחרת למה זאת היא"></textarea></div>
+            <button class="btn btn-main">קראי להצבעה המונית 🗳️</button>
+          </div>
+        </div>
+        <!-- Detail + reviews -->
+        <div class="scr">
+          <div class="scr-h"><span class="d"><i></i><i></i><i></i></span> תצוגת שמלה · חוות דעת</div>
+          <div class="scr-b">
+            <div class="hero-img">💃<span class="badge">🔥 חמה השבוע</span></div>
+            <div style="margin-top:10px;"><span class="pill">נצנצים</span><span class="pill">לערב</span><span class="pill">42 קולות</span></div>
+            <div class="agg"><div class="big">4.9</div><div><div class="stars">★★★★★</div><small style="color:#6b5b8a;">31 דירוגים · 12 ביקורות</small></div></div>
+            <div class="review"><div class="top"><span class="av"></span><span class="name">רוני</span><span class="stars" style="margin-inline-start:auto;">★★★★★</span></div><p>אש!! חייבת אותה 🔥</p></div>
+            <div class="review"><div class="top"><span class="av"></span><span class="name">ליאת</span><span class="stars" style="margin-inline-start:auto;">★★★★★</span></div><p>הכי מתאימה לערב. בעד בגדול.</p></div>
+            <div class="review"><div class="top"><span class="av"></span><span class="name">הדס</span><span class="stars" style="margin-inline-start:auto;">★★★★☆</span></div><p>מהממת, רק נוודא לגבי הצבע באור.</p></div>
+            <button class="btn btn-main">הוסיפי דירוג + ביקורת</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="page-sub">בחרי מספר אופציה (6 / 7 / 8) — ואני מחיל את הסטייל המלא, כולל מסך ההעלאה ומסך חוות הדעת, על כל מסכי האפליקציה.</p>
+  </main>
+</body>
+</html>

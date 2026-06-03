@@ -11,29 +11,67 @@ import {
   Timestamp,
   type Unsubscribe,
 } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
-import { getFirebaseDb, getFirebaseStorage } from "@/lib/firebase/client";
+import { getFirebaseDb, getFirebaseAuth } from "@/lib/firebase/client";
+import { appPath } from "@/lib/app-config";
 import type { Dress, Rating, Comment, ReactionType } from "@/types";
+
+async function uploadToCloudinary(file: File, groupId: string): Promise<string> {
+  const devNoAuth = process.env.NEXT_PUBLIC_DEV_NO_AUTH === "true";
+  const user = getFirebaseAuth().currentUser;
+
+  let token: string;
+  if (user) {
+    token = await user.getIdToken();
+  } else if (devNoAuth) {
+    token = "dev-no-auth-token";
+  } else {
+    throw new Error("Not authenticated");
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("folder", `dress-coordination/groups/${groupId}`);
+
+  const response = await fetch(appPath("/api/upload"), {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(err.error || "Upload failed");
+  }
+
+  const data = await response.json();
+  return data.url as string;
+}
 
 export async function uploadDress(
   groupId: string,
   userId: string,
   userName: string,
-  file: File,
+  files: File | File[],
   description?: string
 ): Promise<string> {
-  const storage = getFirebaseStorage();
-  const fileName = `${Date.now()}_${file.name}`;
-  const storageRef = ref(storage, `groups/${groupId}/dresses/${fileName}`);
-  await uploadBytes(storageRef, file);
-  const imageUrl = await getDownloadURL(storageRef);
+  const fileArray = Array.isArray(files) ? files : [files];
+  if (fileArray.length === 0) throw new Error("לא נבחרו תמונות");
+
+  // Firestore rejects `undefined` values, so guarantee a non-empty name even if
+  // the caller's profile is missing one (e.g. an older profile doc with no name).
+  const safeName = userName?.trim() || "משתמשת";
+
+  const imageUrls = await Promise.all(
+    fileArray.map((file) => uploadToCloudinary(file, groupId))
+  );
 
   const db = getFirebaseDb();
   const dressRef = await addDoc(collection(db, "groups", groupId, "dresses"), {
-    imageUrl,
+    imageUrls,
+    imageUrl: imageUrls[0],
     description: description || "",
     uploadedBy: userId,
-    uploadedByName: userName,
+    uploadedByName: safeName,
     averageScore: 0,
     voterCount: 0,
     createdAt: serverTimestamp(),
@@ -50,10 +88,17 @@ export function subscribeDresses(
   return onSnapshot(collection(db, "groups", groupId, "dresses"), (snap) => {
     const dresses: Dress[] = snap.docs.map((d) => {
       const data = d.data();
+      const imageUrls: string[] =
+        Array.isArray(data.imageUrls) && data.imageUrls.length > 0
+          ? data.imageUrls
+          : data.imageUrl
+            ? [data.imageUrl]
+            : [];
       return {
         id: d.id,
         groupId,
-        imageUrl: data.imageUrl,
+        imageUrls,
+        imageUrl: imageUrls[0] ?? data.imageUrl ?? "",
         description: data.description,
         uploadedBy: data.uploadedBy,
         uploadedByName: data.uploadedByName,
@@ -70,32 +115,55 @@ export function subscribeDresses(
   });
 }
 
-export function getTop5(dresses: Dress[]): Dress[] {
-  return [...dresses].sort((a, b) => {
-    if (b.averageScore !== a.averageScore) return b.averageScore - a.averageScore;
-    return b.createdAt.getTime() - a.createdAt.getTime();
-  }).slice(0, 5);
+export function subscribeDress(
+  groupId: string,
+  dressId: string,
+  callback: (dress: Dress | null) => void
+): Unsubscribe {
+  const db = getFirebaseDb();
+  return onSnapshot(doc(db, "groups", groupId, "dresses", dressId), (d) => {
+    if (!d.exists()) {
+      callback(null);
+      return;
+    }
+    const data = d.data();
+    const imageUrls: string[] =
+      Array.isArray(data.imageUrls) && data.imageUrls.length > 0
+        ? data.imageUrls
+        : data.imageUrl
+          ? [data.imageUrl]
+          : [];
+    callback({
+      id: d.id,
+      groupId,
+      imageUrls,
+      imageUrl: imageUrls[0] ?? data.imageUrl ?? "",
+      description: data.description,
+      uploadedBy: data.uploadedBy,
+      uploadedByName: data.uploadedByName,
+      averageScore: data.averageScore ?? 0,
+      voterCount: data.voterCount ?? 0,
+      createdAt: (data.createdAt as Timestamp)?.toDate() ?? new Date(),
+    });
+  });
+}
+
+export function getTopN(dresses: Dress[], n: number): Dress[] {
+  return [...dresses]
+    .sort((a, b) => {
+      if (b.averageScore !== a.averageScore) return b.averageScore - a.averageScore;
+      return b.createdAt.getTime() - a.createdAt.getTime();
+    })
+    .slice(0, n);
 }
 
 export async function deleteDress(
   groupId: string,
   dressId: string,
-  imageUrl: string
+  _imageUrl: string
 ): Promise<void> {
   const db = getFirebaseDb();
   await deleteDoc(doc(db, "groups", groupId, "dresses", dressId));
-
-  try {
-    const storage = getFirebaseStorage();
-    const path = decodeURIComponent(
-      imageUrl.split("/o/")[1]?.split("?")[0] || ""
-    );
-    if (path) {
-      await deleteObject(ref(storage, path));
-    }
-  } catch {
-    // Storage cleanup is best-effort
-  }
 }
 
 export async function setRating(
@@ -185,13 +253,53 @@ export async function addComment(
   text: string
 ): Promise<void> {
   const db = getFirebaseDb();
-  await addDoc(collection(db, "groups", groupId, "dresses", dressId, "comments"), {
-    userId,
-    userName,
-    userStars,
-    text,
-    createdAt: serverTimestamp(),
-  });
+  // One review per user: the comment doc id is the user id (upsert).
+  await setDoc(
+    doc(db, "groups", groupId, "dresses", dressId, "comments", userId),
+    {
+      userId,
+      userName,
+      userStars,
+      text,
+      createdAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+}
+
+export async function deleteComment(
+  groupId: string,
+  dressId: string,
+  commentId: string
+): Promise<void> {
+  const db = getFirebaseDb();
+  await deleteDoc(doc(db, "groups", groupId, "dresses", dressId, "comments", commentId));
+}
+
+export async function removeRating(
+  groupId: string,
+  dressId: string,
+  userId: string
+): Promise<void> {
+  const db = getFirebaseDb();
+  await deleteDoc(doc(db, "groups", groupId, "dresses", dressId, "ratings", userId));
+  await recalculateDressScore(groupId, dressId);
+}
+
+export async function updateComment(
+  groupId: string,
+  dressId: string,
+  commentId: string,
+  text: string,
+  userStars?: number
+): Promise<void> {
+  const db = getFirebaseDb();
+  const payload: Record<string, unknown> = { text, updatedAt: serverTimestamp() };
+  if (typeof userStars === "number") payload.userStars = userStars;
+  await updateDoc(
+    doc(db, "groups", groupId, "dresses", dressId, "comments", commentId),
+    payload
+  );
 }
 
 export function subscribeReactions(

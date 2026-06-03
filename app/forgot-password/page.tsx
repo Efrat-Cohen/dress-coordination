@@ -28,9 +28,16 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-rose-50/30 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="mb-6 text-center text-2xl font-bold text-rose-700">שכחתי סיסמה</h1>
+    <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="glass animate-fade-up w-full max-w-md rounded-3xl p-8 shadow-soft">
+        <Link href="/" className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-rose-600">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white shadow-soft">ש</span>
+          בחירת שמלה
+        </Link>
+        <h1 className="text-2xl font-black">שכחת סיסמה? קורה לכולן 💌</h1>
+        <p className="mb-6 mt-1 text-sm text-ink/55">
+          נשלח לך קישור לאיפוס — וחוזרות מהר לקלפי.
+        </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
             label="אימייל"
@@ -40,14 +47,22 @@ export default function ForgotPasswordPage() {
             required
             dir="ltr"
           />
-          {message && <p className="text-sm text-green-600">{message}</p>}
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {message && (
+            <p className="rounded-xl bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
+              {message}
+            </p>
+          )}
+          {error && (
+            <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600">
+              {error}
+            </p>
+          )}
           <Button type="submit" loading={loading} className="w-full">
             שליחת קישור איפוס
           </Button>
         </form>
-        <p className="mt-4 text-center text-sm">
-          <Link href="/login" className="text-rose-600 hover:underline">
+        <p className="mt-5 text-center text-sm text-ink/55">
+          <Link href="/login" className="font-bold text-rose-600 hover:underline">
             חזרה להתחברות
           </Link>
         </p>

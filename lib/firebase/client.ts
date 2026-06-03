@@ -1,13 +1,11 @@
 import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
-import { getFirestore, type Firestore } from "firebase/firestore";
-import { getStorage, type FirebaseStorage } from "firebase/storage";
+import { initializeFirestore, type Firestore } from "firebase/firestore";
 import { firebaseConfig, isFirebaseConfigured } from "./config";
 
 let app: FirebaseApp | undefined;
 let auth: Auth | undefined;
 let db: Firestore | undefined;
-let storage: FirebaseStorage | undefined;
 
 export function getFirebaseApp(): FirebaseApp {
   if (!isFirebaseConfigured()) {
@@ -25,11 +23,15 @@ export function getFirebaseAuth(): Auth {
 }
 
 export function getFirebaseDb(): Firestore {
-  if (!db) db = getFirestore(getFirebaseApp());
+  if (!db) {
+    // Auto-detect long-polling instead of forcing it. Forcing long-polling
+    // disables the much faster WebChannel streaming transport for every
+    // request. Auto-detect keeps streaming on normal networks and only falls
+    // back to long-polling when a proxy / content filter actually breaks the
+    // stream (which previously surfaced as "client is offline").
+    db = initializeFirestore(getFirebaseApp(), {
+      experimentalAutoDetectLongPolling: true,
+    });
+  }
   return db;
-}
-
-export function getFirebaseStorage(): FirebaseStorage {
-  if (!storage) storage = getStorage(getFirebaseApp());
-  return storage;
 }

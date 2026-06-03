@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dress Coordination - 5 UI Options</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --radius: 16px;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Heebo", "Rubik", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(1160px, 94vw);
+      margin: 0 auto;
+      padding: 32px 0 80px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .option {
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      margin-bottom: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .option-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .option-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .tag {
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .palette {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 0;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .option-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .note {
+      grid-column: span 12;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .screen {
+      grid-column: span 4;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #fff;
+    }
+
+    .screen h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      border: 1px solid var(--line);
+    }
+
+    .box {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .option-foot {
+      padding: 0 20px 20px;
+    }
+
+    .select {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Option Themes */
+    .opt1 { --accent: #e11d48; --accent-soft: #ffe4e6; --accent-strong: #be123c; }
+    .opt2 { --accent: #7c3aed; --accent-soft: #ede9fe; --accent-strong: #5b21b6; --bg-surface: #0f172a; --txt: #e2e8f0; }
+    .opt3 { --accent: #0f766e; --accent-soft: #ccfbf1; --accent-strong: #115e59; }
+    .opt4 { --accent: #db2777; --accent-soft: #fdf2f8; --accent-strong: #9d174d; }
+    .opt5 { --accent: #111827; --accent-soft: #f3f4f6; --accent-strong: #000000; }
+
+    .option .cta {
+      background: var(--accent);
+      color: white;
+    }
+
+    .option .chip.active {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .opt1 .option-head { background: linear-gradient(115deg, #fff1f2, #ffffff); }
+    .opt2 .option { background: #0b1020; color: #e2e8f0; border-color: #1f2937; }
+    .opt2 .option-head { background: linear-gradient(115deg, #111827, #1e1b4b); border-color: #334155; }
+    .opt2 .option-head h2, .opt2 .note, .opt2 .screen h3 { color: #e2e8f0; }
+    .opt2 .screen { background: #0f172a; border-color: #334155; }
+    .opt2 .box { border-color: #334155; background: rgba(255,255,255,0.02); color: #cbd5e1; }
+    .opt2 .chip { border-color: #475569; color: #cbd5e1; }
+    .opt2 .select { background: #111827; color: #e2e8f0; border-color: #475569; }
+    .opt2 .tag { color: #c4b5fd; }
+    .opt3 .option-head { background: linear-gradient(115deg, #f0fdfa, #ffffff); }
+    .opt4 .option-head { background: linear-gradient(115deg, #fff1f2, #fff7ed); }
+    .opt4 .screen { border-style: solid; background: linear-gradient(180deg, #ffffff, #fdf2f8); }
+    .opt5 .option-head { background: #f9fafb; }
+    .opt5 .screen { border-radius: 8px; }
+
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 1px 6px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 920px) {
+      .screen { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>5 אופציות עיצוב למערכת בחירת שמלות</h1>
+    <p class="lead">
+      כל אופציה כוללת כיוון ויזואלי מלא למסכי בית, התחברות ודשבורד. אחרי בחירה שלך - מיישמים את אותו סטייל בכל המסכים הקיימים.
+    </p>
+
+    <section class="option opt1">
+      <header class="option-head">
+        <div>
+          <h2>1) Rose Glass - רומנטי נקי</h2>
+          <div class="palette">
+            <span class="swatch" style="background:#fff1f2"></span>
+            <span class="swatch" style="background:#ffe4e6"></span>
+            <span class="swatch" style="background:#f43f5e"></span>
+            <span class="swatch" style="background:#be123c"></span>
+          </div>
+        </div>
+        <span class="tag">Soft Premium</span>
+      </header>
+      <div class="option-body">
+        <p class="note">שפה ויזואלית עדינה עם כרטיסים מעוגלים וצללים רכים. מתאימה במיוחד לקהל משפחתי ולתחושת חמימות.</p>
+        <article class="screen">
+          <h3>מסך בית</h3>
+          <div class="box">Hero עם כותרת גדולה, תיאור קצר, 2 כפתורי CTA</div>
+          <div class="chip-row"><span class="chip active">גרדיאנט עדין</span><span class="chip">איור רקע</span></div>
+          <button class="cta">התחילי לבחור שמלה</button>
+        </article>
+        <article class="screen">
+          <h3>מסך התחברות</h3>
+          <div class="box">כרטיס במרכז, שדות עם label קבוע, כפתור ראשי ורוד</div>
+          <div class="chip-row"><span class="chip active">פוקוס ברור</span><span class="chip">44px touch target</span></div>
+        </article>
+        <article class="screen">
+          <h3>דשבורד</h3>
+          <div class="box">Sidebar בהיר, Main grid לכרטיסי שמלות, Drawer לפרטים</div>
+          <div class="chip-row"><span class="chip active">תגובות עדינות</span><span class="chip">היררכיה נקיה</span></div>
+        </article>
+      </div>
+      <footer class="option-foot"><button class="select">בחרי אופציה 1</button></footer>
+    </section>
+
+    <section class="option opt2">
+      <header class="option-head">
+        <div>
+          <h2>2) Midnight Luxe - כהה יוקרתי</h2>
+          <div class="palette">
+            <span class="swatch" style="background:#0f172a"></span>
+            <span class="swatch" style="background:#1e1b4b"></span>
+            <span class="swatch" style="background:#7c3aed"></span>
+            <span class="swatch" style="background:#c4b5fd"></span>
+          </div>
+        </div>
+        <span class="tag">Dark Elegant</span>
+      </header>
+      <div class="option-body">
+        <p class="note">עיצוב דרמטי עם קונטרסט גבוה, מתאים למראה אופנתי ויוקרתי. כולל תמיכה מובנית ל-Light/Dark tokens.</p>
+        <article class="screen">
+          <h3>מסך בית</h3>
+          <div class="box">רקע כהה, טקסט בהיר, accent סגול לקריאות לפעולה</div>
+          <div class="chip-row"><span class="chip active">נראות חזקה</span><span class="chip">מותג פרימיום</span></div>
+          <button class="cta">התחילי לבחור שמלה</button>
+        </article>
+        <article class="screen">
+          <h3>מסך התחברות</h3>
+          <div class="box">שדות כהים עם גבול עדין, label בהיר, feedback צבעוני ברור</div>
+          <div class="chip-row"><span class="chip active">נגישות טובה</span><span class="chip">מצב שגיאה ברור</span></div>
+        </article>
+        <article class="screen">
+          <h3>דשבורד</h3>
+          <div class="box">Cards כהים, סטטוסים בצבעי accent, sidebar שקוף כהה</div>
+          <div class="chip-row"><span class="chip active">טוקנים אחידים</span><span class="chip">פוקוס מודגש</span></div>
+        </article>
+      </div>
+      <footer class="option-foot"><button class="select">בחרי אופציה 2</button></footer>
+    </section>
+
+    <section class="option opt3">
+      <header class="option-head">
+        <div>
+          <h2>3) Editorial Mint - מודרני נקי</h2>
+          <div class="palette">
+            <span class="swatch" style="background:#f0fdfa"></span>
+            <span class="swatch" style="background:#ccfbf1"></span>
+            <span class="swatch" style="background:#0f766e"></span>
+            <span class="swatch" style="background:#115e59"></span>
+          </div>
+        </div>
+        <span class="tag">Minimal Pro</span>
+      </header>
+      <div class="option-body">
+        <p class="note">גישה מערכתית, מינימליסטית ורגועה. אידיאלית לשימוש יומיומי עם דגש על קריאות ומהירות עבודה.</p>
+        <article class="screen">
+          <h3>מסך בית</h3>
+          <div class="box">Layout נקי, הרבה white-space, CTA יחיד דומיננטי</div>
+          <div class="chip-row"><span class="chip active">פוקוס על תוכן</span><span class="chip">קריאות גבוהה</span></div>
+          <button class="cta">התחילי לבחור שמלה</button>
+        </article>
+        <article class="screen">
+          <h3>מסך התחברות</h3>
+          <div class="box">Form עם skeleton פשוט, עזרה אינטואיטיבית, הודעות inline</div>
+          <div class="chip-row"><span class="chip active">UX פונקציונלי</span><span class="chip">פחות רעש</span></div>
+        </article>
+        <article class="screen">
+          <h3>דשבורד</h3>
+          <div class="box">Grid מדויק, כרטיסים דקים, טיפוגרפיה מתונה</div>
+          <div class="chip-row"><span class="chip active">מהירות ניווט</span><span class="chip">מיקוד החלטות</span></div>
+        </article>
+      </div>
+      <footer class="option-foot"><button class="select">בחרי אופציה 3</button></footer>
+    </section>
+
+    <section class="option opt4">
+      <header class="option-head">
+        <div>
+          <h2>4) Pop Runway - צעיר ושמח</h2>
+          <div class="palette">
+            <span class="swatch" style="background:#fdf2f8"></span>
+            <span class="swatch" style="background:#ffe4e6"></span>
+            <span class="swatch" style="background:#db2777"></span>
+            <span class="swatch" style="background:#9d174d"></span>
+          </div>
+        </div>
+        <span class="tag">Bold Playful</span>
+      </header>
+      <div class="option-body">
+        <p class="note">מראה אנרגטי עם צבעוניות חיה, badgeים ומיקרו-אינטראקציות קצרות (150-220ms).</p>
+        <article class="screen">
+          <h3>מסך בית</h3>
+          <div class="box">Hero דינמי, טקסטים קצרים, CTA בולט בגווני פוקסיה</div>
+          <div class="chip-row"><span class="chip active">אופי צעיר</span><span class="chip">קל לשיתוף</span></div>
+          <button class="cta">התחילי לבחור שמלה</button>
+        </article>
+        <article class="screen">
+          <h3>מסך התחברות</h3>
+          <div class="box">Form בגישה "step by step", מצבי hover ו-focus צבעוניים</div>
+          <div class="chip-row"><span class="chip active">onboarding נעים</span><span class="chip">פידבק מיידי</span></div>
+        </article>
+        <article class="screen">
+          <h3>דשבורד</h3>
+          <div class="box">Cards עם תגיות דירוג בולטות, Sidebar עם counters</div>
+          <div class="chip-row"><span class="chip active">ויזואליות חזקה</span><span class="chip">אינטראקטיבי</span></div>
+        </article>
+      </div>
+      <footer class="option-foot"><button class="select">בחרי אופציה 4</button></footer>
+    </section>
+
+    <section class="option opt5">
+      <header class="option-head">
+        <div>
+          <h2>5) Mono Atelier - נקי יוקרתי שחור-לבן</h2>
+          <div class="palette">
+            <span class="swatch" style="background:#ffffff"></span>
+            <span class="swatch" style="background:#f3f4f6"></span>
+            <span class="swatch" style="background:#111827"></span>
+            <span class="swatch" style="background:#000000"></span>
+          </div>
+        </div>
+        <span class="tag">Timeless</span>
+      </header>
+      <div class="option-body">
+        <p class="note">שפה סופר-נקיה, הרבה טיפוגרפיה, מעט צבעים. מדגישה תוכן, תמונות ודירוגים ללא הסחות.</p>
+        <article class="screen">
+          <h3>מסך בית</h3>
+          <div class="box">מינימליזם מוחלט, כותרת חזקה, CTA שחור קלאסי</div>
+          <div class="chip-row"><span class="chip active">סגנון מגזיני</span><span class="chip">קלאסי</span></div>
+          <button class="cta">התחילי לבחור שמלה</button>
+        </article>
+        <article class="screen">
+          <h3>מסך התחברות</h3>
+          <div class="box">Form גאומטרי עם קווים דקים ותחושת מוצר מקצועי</div>
+          <div class="chip-row"><span class="chip active">אחיד ונקי</span><span class="chip">נראות בוגרת</span></div>
+        </article>
+        <article class="screen">
+          <h3>דשבורד</h3>
+          <div class="box">פריסת editorial, היררכיה טיפוגרפית חדה, צל מינימלי</div>
+          <div class="chip-row"><span class="chip active">פוקוס בתוכן</span><span class="chip">רב-זמני</span></div>
+        </article>
+      </div>
+      <footer class="option-foot"><button class="select">בחרי אופציה 5</button></footer>
+    </section>
+
+    <p class="lead">
+      לאחר בחירה: מיישמים את אותו סטייל בכל מסכי `app/` והקומפוננטות המרכזיות ב-`components/` כולל כפתורים, טפסים, Sidebar, כרטיסי שמלה ו-Drawer.
+      לשמירת נגישות בסיסית: יחס ניגודיות 4.5:1 ומינימום גובה אינטראקציה של <span class="kbd">44px</span>.
+    </p>
+  </main>
+</body>
+</html>

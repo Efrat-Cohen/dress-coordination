@@ -5,6 +5,7 @@ import {
   GoogleAuthProvider,
   sendPasswordResetEmail,
   signOut,
+  updateProfile,
   type User,
 } from "firebase/auth";
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
@@ -20,6 +21,9 @@ export async function registerWithEmail(
 ): Promise<User> {
   const auth = getFirebaseAuth();
   const cred = await createUserWithEmailAndPassword(auth, email, password);
+  // Store the name on the Firebase Auth user too, so it is available directly
+  // on `user.displayName` even before/independently of the Firestore profile read.
+  await updateProfile(cred.user, { displayName: name });
   await saveUserProfile(cred.user.uid, { name, email, authMethod: "email" });
   return cred.user;
 }

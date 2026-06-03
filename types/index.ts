@@ -2,8 +2,6 @@ export type AuthMethod = "email" | "google";
 
 export type MemberRole = "admin" | "member";
 
-export type EventType = "wedding" | "bar_mitzvah" | "other";
-
 export type ReactionType = "thumbs_up" | "heart" | "wow" | "bought_it";
 
 export interface UserProfile {
@@ -16,7 +14,6 @@ export interface UserProfile {
 export interface Group {
   id: string;
   groupName: string;
-  eventType: EventType;
   createdBy: string;
   createdAt: Date;
 }
@@ -32,6 +29,9 @@ export interface GroupMember {
 export interface Dress {
   id: string;
   groupId: string;
+  /** All images for the dress. First item is the primary/cover image. */
+  imageUrls: string[];
+  /** Primary image (kept for backward compatibility — equals imageUrls[0]). */
   imageUrl: string;
   description?: string;
   uploadedBy: string;
@@ -70,12 +70,6 @@ export interface Invitation {
   used: boolean;
   createdBy: string;
 }
-
-export const EVENT_TYPE_LABELS: Record<EventType, string> = {
-  wedding: "חתונה",
-  bar_mitzvah: "בר/בת מצווה",
-  other: "אחר",
-};
 
 export const REACTION_LABELS: Record<ReactionType, string> = {
   thumbs_up: "👍",

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { appPath } from "@/lib/app-config";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { parseEmailList } from "@/lib/utils";
+import { getEmailProvider, buildInvitationEmail } from "@/lib/email";
 import { Timestamp } from "firebase-admin/firestore";
 
 function generateToken(): string {
@@ -10,55 +11,22 @@ function generateToken(): string {
   return Array.from(array, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function sendEmail(to: string, inviteUrl: string, groupName: string) {
-  const apiKey = process.env.SENDGRID_API_KEY;
-  const from = process.env.SENDGRID_FROM_EMAIL;
-
-  if (!apiKey || !from) {
-    console.log(`[INVITE] To: ${to} | URL: ${inviteUrl}`);
-    return false;
-  }
-
-  const res = await fetch("https://api.sendgrid.com/v3/mail/send", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email: to }] }],
-      from: { email: from, name: "בחירת שמלה" },
-      subject: `הזמנה לקבוצה: ${groupName}`,
-      content: [
-        {
-          type: "text/html",
-          value: `
-            <div dir="rtl" style="font-family: sans-serif;">
-              <h2>הוזמנת להצטרף לקבוצה "${groupName}"</h2>
-              <p>לחצי על הקישור להצטרפות:</p>
-              <a href="${inviteUrl}">${inviteUrl}</a>
-              <p style="color: gray; font-size: 12px;">הקישור תקף ל-7 ימים ולשימוש חד-פעמי.</p>
-            </div>
-          `,
-        },
-      ],
-    }),
-  });
-
-  return res.ok;
-}
-
 export async function POST(req: NextRequest) {
   try {
+    const devNoAuth = process.env.NEXT_PUBLIC_DEV_NO_AUTH === "true";
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "לא מורשה" }, { status: 401 });
+    let userId: string;
+    if (devNoAuth && (!authHeader || authHeader === "Bearer dev-no-auth-token")) {
+      userId = "dev-user";
+    } else {
+      if (!authHeader?.startsWith("Bearer ")) {
+        return NextResponse.json({ error: "לא מורשה" }, { status: 401 });
+      }
+      const idToken = authHeader.split("Bearer ")[1];
+      const adminAuth = getAdminAuth();
+      const decoded = await adminAuth.verifyIdToken(idToken);
+      userId = decoded.uid;
     }
-
-    const idToken = authHeader.split("Bearer ")[1];
-    const adminAuth = getAdminAuth();
-    const decoded = await adminAuth.verifyIdToken(idToken);
-    const userId = decoded.uid;
 
     const { groupId, emails: emailsRaw } = await req.json();
     if (!groupId || !emailsRaw) {
@@ -82,6 +50,7 @@ export async function POST(req: NextRequest) {
 
     const emails = parseEmailList(emailsRaw);
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const emailProvider = getEmailProvider();
     const links: string[] = [];
     let sent = 0;
 
@@ -102,14 +71,18 @@ export async function POST(req: NextRequest) {
       const inviteUrl = `${appUrl}${appPath(`/invite/${token}`)}`;
       links.push(`${email}: ${inviteUrl}`);
 
-      const emailed = await sendEmail(email, inviteUrl, groupName);
-      if (emailed) sent++;
+      const result = await emailProvider.send(
+        buildInvitationEmail({ to: email, inviteUrl, groupName })
+      );
+      if (result.delivered) sent++;
+      else if (result.error) console.error(`[INVITE] ${email}: ${result.error}`);
     }
 
-    const usedSendGrid = Boolean(process.env.SENDGRID_API_KEY);
-    const message = usedSendGrid
+    // "Real send" only when an actual delivering provider is active.
+    const deliveringProvider = emailProvider.name !== "console";
+    const message = deliveringProvider
       ? `נשלחו ${sent} הזמנות מתוך ${emails.length}`
-      : `נוצרו ${emails.length} הזמנות (SendGrid לא מוגדר — קישורים למטה)`;
+      : `נוצרו ${emails.length} הזמנות (שליחת מייל לא מוגדרת — קישורים למטה)`;
 
     return NextResponse.json({ message, links });
   } catch (err) {

@@ -74,14 +74,21 @@ export default function InvitePage() {
   }, [user, loading, token, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-rose-50/30 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-lg">
-        <h1 className="mb-4 text-2xl font-bold text-rose-700">הזמנה לקבוצה</h1>
-        {status === "loading" && <p className="text-gray-600">מעבד הזמנה...</p>}
+    <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="glass animate-fade-up w-full max-w-md rounded-3xl p-8 text-center shadow-soft">
+        <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand text-2xl shadow-glow">
+          💌
+        </div>
+        <h1 className="mb-1 text-2xl font-black">הזמנה לנבחרת</h1>
+        {status === "loading" && (
+          <p className="mt-3 text-ink/55">מעבד הזמנה...</p>
+        )}
         {status === "need_auth" && (
           <>
-            <p className="mb-4 text-gray-600">יש להתחבר או להירשם כדי להצטרף לקבוצה</p>
-            <div className="flex justify-center gap-4">
+            <p className="mb-5 mt-2 text-ink/60">
+              יש להתחבר או להירשם כדי להצטרף לקבוצה ולהתחיל להצביע
+            </p>
+            <div className="flex justify-center gap-3">
               <Link href="/login">
                 <Button>התחברות</Button>
               </Link>
@@ -91,8 +98,12 @@ export default function InvitePage() {
             </div>
           </>
         )}
-        {status === "success" && <p className="text-green-600">{message}</p>}
-        {status === "error" && <p className="text-red-600">{message}</p>}
+        {status === "success" && (
+          <p className="mt-3 font-bold text-green-600">{message}</p>
+        )}
+        {status === "error" && (
+          <p className="mt-3 font-medium text-red-600">{message}</p>
+        )}
       </div>
     </div>
   );

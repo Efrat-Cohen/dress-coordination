@@ -7,46 +7,96 @@ import type { Dress } from "@/types";
 interface DressCardProps {
   dress: Dress;
   rank?: number;
+  memberCount?: number;
   selected?: boolean;
+  large?: boolean;
   onClick: () => void;
+  onDelete?: () => void;
 }
 
-export function DressCard({ dress, rank, selected, onClick }: DressCardProps) {
+export function DressCard({
+  dress,
+  rank,
+  memberCount,
+  selected,
+  large,
+  onClick,
+  onDelete,
+}: DressCardProps) {
+  const imageCount = dress.imageUrls?.length ?? (dress.imageUrl ? 1 : 0);
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick();
+    }
+  }
+
   return (
-    <button
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onClick}
-      className={`group relative overflow-hidden rounded-xl border-2 bg-white text-right shadow-sm transition-all hover:shadow-md ${
-        selected ? "border-rose-500 ring-2 ring-rose-200" : "border-transparent hover:border-rose-200"
+      onKeyDown={handleKeyDown}
+      className={`group relative cursor-pointer overflow-hidden rounded-3xl border bg-white text-right shadow-soft transition-all duration-200 hover:-translate-y-1.5 hover:shadow-glow ${
+        selected ? "border-rose-400 ring-4 ring-rose-100" : "border-rose-100/70"
       }`}
     >
       {rank !== undefined && (
-        <span className="absolute right-2 top-2 z-10 rounded-full bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
-          #{rank}
+        <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 text-xs font-extrabold text-rose-700 shadow-soft backdrop-blur">
+          {rank === 1 ? "🥇 #1 מובילה" : rank === 2 ? "🥈 #2" : rank === 3 ? "🥉 #3" : `#${rank}`}
         </span>
       )}
-      <div className="relative aspect-[3/4] w-full bg-gray-100">
-        <Image
-          src={dress.imageUrl}
-          alt={dress.description || "שמלה"}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 50vw, 200px"
-          loading="lazy"
-        />
-      </div>
-      <div className="p-3">
-        <div className="flex items-center justify-between">
-          <span className="text-lg font-bold text-amber-500">
-            {dress.averageScore > 0 ? formatScore(dress.averageScore) : "—"}
-          </span>
-          <span className="text-xs text-gray-500">
-            {dress.voterCount > 0 ? `${dress.voterCount} מצביעים` : "ללא הצבעות"}
-          </span>
-        </div>
-        {dress.description && (
-          <p className="mt-1 truncate text-xs text-gray-600">{dress.description}</p>
+      {onDelete && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          className="absolute right-2.5 top-2.5 z-20 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-base text-rose-600 opacity-0 shadow-soft backdrop-blur transition-all hover:bg-rose-600 hover:text-white focus:opacity-100 group-hover:opacity-100"
+          aria-label="מחיקת שמלה"
+        >
+          🗑
+        </button>
+      )}
+      {imageCount > 1 && (
+        <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-ink/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
+          📷 {imageCount}
+        </span>
+      )}
+      <div className="relative aspect-[3/4] w-full bg-gradient-to-br from-rose-100 to-violet-100">
+        {dress.imageUrl && (
+          <Image
+            src={dress.imageUrl}
+            alt={dress.description || "שמלה"}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            sizes={large ? "(max-width: 768px) 100vw, 320px" : "(max-width: 768px) 50vw, 220px"}
+            loading="lazy"
+          />
         )}
       </div>
-    </button>
+      <div className={large ? "p-4" : "p-3"}>
+        {dress.description && (
+          <p className={`mb-2 truncate font-bold ${large ? "text-base" : "text-sm"}`}>
+            {dress.description}
+          </p>
+        )}
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1 text-lg font-black text-amber-500">
+            <span className="text-sm">★</span>
+            {dress.averageScore > 0 ? formatScore(dress.averageScore) : "—"}
+          </span>
+          <span className="text-xs font-semibold text-ink/50">
+            {memberCount !== undefined
+              ? `🗳️ ${dress.voterCount} מתוך ${memberCount}`
+              : dress.voterCount > 0
+                ? `🗳️ ${dress.voterCount} הצביעו`
+                : "ללא הצבעות"}
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }

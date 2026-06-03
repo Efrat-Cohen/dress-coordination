@@ -23,9 +23,9 @@ export function StarRating({
           type="button"
           disabled={readonly}
           onClick={() => onChange?.(star)}
-          className={`transition-colors ${
-            readonly ? "cursor-default" : "cursor-pointer hover:scale-110"
-          } ${star <= value ? "text-amber-400" : "text-gray-300"}`}
+          className={`transition-transform duration-150 ${
+            readonly ? "cursor-default" : "cursor-pointer hover:scale-125"
+          } ${star <= value ? "text-amber-400 drop-shadow-[0_2px_4px_rgba(251,191,36,0.4)]" : "text-rose-200"}`}
           aria-label={`${star} כוכבים`}
         >
           ★

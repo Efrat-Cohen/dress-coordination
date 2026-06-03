@@ -25,9 +25,8 @@ The app aims to solve the logistical and aesthetic challenge of extended family 
 * **Password reset** via Firebase "forgot password" email link.
 * Active sessions will be maintained to prevent users from having to log in repeatedly upon every visit.
 
-### B. Group & Event Management
-* **Group Creation:** Any user can establish a new group, assign it a name (e.g., "חתונת שירה"), and define the event type.
-* **Event types:** `wedding` (חתונה), `bar_mitzvah` (בר/בת מצווה), `other` (אחר).
+### B. Group Management
+* **Group Creation:** Any user can establish a new group and assign it a name (e.g., "חתונת שירה").
 * **Multi-Group Support:** The architecture must support a single user being a member or administrator of multiple independent groups simultaneously.
 * **Roles:** Each member has `admin` or `member` role. Only **admins** can send invitations. All members can upload dresses, rate, comment, and react.
 * **Invitation Mechanism:**
@@ -74,7 +73,7 @@ The interface utilizes a permanent **Split Screen** layout:
 | Collection | Key | Fields |
 |------------|-----|--------|
 | `users` | uid | name, email, authMethod |
-| `groups` | auto | groupName, eventType, createdBy, createdAt |
+| `groups` | auto | groupName, createdBy, createdAt |
 | `groups/{id}/members` | uid | role (admin/member), joinedAt |
 | `groups/{id}/dresses` | auto | imageUrl, description, uploadedBy, averageScore, voterCount, createdAt |
 | `groups/{id}/dresses/{id}/ratings` | uid | stars (1–5) |

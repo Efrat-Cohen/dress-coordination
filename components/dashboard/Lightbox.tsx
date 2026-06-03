@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 
 interface LightboxProps {
@@ -9,14 +10,30 @@ interface LightboxProps {
 }
 
 export function Lightbox({ imageUrl, alt, onClose }: LightboxProps) {
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+
+  function close(e: React.MouseEvent) {
+    e.stopPropagation();
+    onClose();
+  }
+
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90"
-      onClick={onClose}
+      onClick={close}
     >
       <button
-        className="absolute left-4 top-4 rounded-full bg-white/20 px-4 py-2 text-white hover:bg-white/30"
-        onClick={onClose}
+        className="absolute left-4 top-4 rounded-full bg-white/20 px-4 py-2 font-bold text-white backdrop-blur transition-colors hover:bg-white/30"
+        onClick={close}
       >
         ✕ סגור
       </button>

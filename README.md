@@ -6,7 +6,7 @@
 
 - **Next.js 15** (App Router) + TypeScript + Tailwind
 - **Firebase** — Auth, Firestore, Storage
-- **SendGrid** — שליחת הזמנות במייל (אופציונלי)
+- **שליחת מייל** — שכבת ספק מתחלפת (`lib/email`): Resend או SendGrid (אופציונלי)
 
 ## התקנה מהירה (~15 דקות)
 
@@ -33,9 +33,18 @@ firebase use <project-id>
 firebase deploy --only firestore:rules,storage
 ```
 
-### 4. SendGrid (אופציונלי)
+### 4. שליחת מייל (אופציונלי)
 
-מלאי `SENDGRID_API_KEY` ו-`SENDGRID_FROM_EMAIL`. בלי זה — קישורי הזמנה יודפסו בקונסול ובממשק.
+שליחת המייל עוברת דרך שכבת ספק ב-`lib/email` שקל להחליף בה ספקים. ספק שמוגדר שולח
+מהשרתים של עצמו, כך שחשבון Gmail/Google אישי לא בשימוש ולא יכול להיחסם.
+
+- **Resend (מומלץ):** מלאי `RESEND_API_KEY` ו-`RESEND_FROM_EMAIL` (כתובת בדומיין מאומת).
+- **SendGrid:** מלאי `SENDGRID_API_KEY` ו-`SENDGRID_FROM_EMAIL`.
+- אפשר לאלץ ספק עם `EMAIL_PROVIDER=resend` / `sendgrid`. בלי הגדרה — קישורי הזמנה
+  יודפסו בקונסול ויוצגו בממשק.
+
+להוספת ספק חדש: צרי מחלקה שמממשת `EmailProvider` תחת `lib/email/providers/`,
+רשמי אותה ב-`lib/email/index.ts`, וזהו — שאר הקוד לא משתנה.
 
 ### 5. הרצה
 

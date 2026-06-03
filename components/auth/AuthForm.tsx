@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { useAuth } from "@/components/providers/AuthProvider";
+import { useAuth, DEV_NO_AUTH } from "@/components/providers/AuthProvider";
 import {
   loginWithEmail,
   loginWithGoogle,
@@ -64,7 +64,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   if (!firebaseReady) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-center text-sm text-amber-900">
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-center text-sm text-amber-900">
         <p className="mb-2 font-semibold">Firebase לא מוגדר</p>
         <p>
           העתיקי את <code dir="ltr">.env.local.example</code> ל-<code dir="ltr">.env.local</code>,
@@ -76,7 +76,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <div className="w-full max-w-md space-y-6">
+    <div className="w-full space-y-5">
       <form onSubmit={handleSubmit} className="space-y-4">
         {mode === "register" && (
           <Input
@@ -103,18 +103,22 @@ export function AuthForm({ mode }: AuthFormProps) {
           minLength={6}
           dir="ltr"
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && (
+          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600">
+            {error}
+          </p>
+        )}
         <Button type="submit" loading={loading} className="w-full">
-          {mode === "register" ? "הרשמה" : "התחברות"}
+          {mode === "register" ? "הרשמה ולקלפי" : "כניסה לקלפי"}
         </Button>
       </form>
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-gray-200" />
+          <div className="w-full border-t border-rose-100" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="bg-white px-2 text-gray-500">או</span>
+          <span className="bg-white/80 px-3 text-ink/40">או</span>
         </div>
       </div>
 
@@ -128,22 +132,33 @@ export function AuthForm({ mode }: AuthFormProps) {
         התחברות עם Google
       </Button>
 
-      <p className="text-center text-sm text-gray-600">
+      {DEV_NO_AUTH && (
+        <Button
+          variant="secondary"
+          onClick={() => router.push("/dashboard")}
+          className="w-full border-dashed border-amber-400 text-amber-700"
+          type="button"
+        >
+          כניסה ללא התחברות (מצב פיתוח)
+        </Button>
+      )}
+
+      <p className="text-center text-sm text-ink/55">
         {mode === "register" ? (
           <>
             כבר יש לך חשבון?{" "}
-            <Link href="/login" className="text-rose-600 hover:underline">
+            <Link href="/login" className="font-bold text-rose-600 hover:underline">
               התחברות
             </Link>
           </>
         ) : (
           <>
             אין לך חשבון?{" "}
-            <Link href="/register" className="text-rose-600 hover:underline">
+            <Link href="/register" className="font-bold text-rose-600 hover:underline">
               הרשמה
             </Link>
             {" · "}
-            <Link href="/forgot-password" className="text-rose-600 hover:underline">
+            <Link href="/forgot-password" className="font-bold text-rose-600 hover:underline">
               שכחתי סיסמה
             </Link>
           </>
